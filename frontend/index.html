@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bharat Verify - Document Verification System</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 10px;
+        }
+
+        .header .subtitle {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .portals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .portal-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .portal-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .portal-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .portal-card h3 {
+            font-size: 1.8rem;
+            color: #2d3748;
+            margin-bottom: 15px;
+        }
+
+        .portal-card p {
+            color: #718096;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .portal-features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .portal-features li {
+            color: #4a5568;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .portal-features i {
+            color: #48bb78;
+            font-size: 0.9rem;
+        }
+
+        .portal-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .portal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .footer {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+
+        .footer a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .portals-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .portal-card {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-shield-alt"></i> Bharat Verify</h1>
+            <p>Blockchain-Powered Document Verification System</p>
+            <p class="subtitle">Secure, Transparent, and Tamper-Proof Certificate Management</p>
+        </header>
+
+        <div class="portals-grid">
+            <!-- College Admin Portal -->
+            <div class="portal-card" onclick="window.open('admin-dashboard/', '_blank')">
+                <div class="portal-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h3>College Admin Dashboard</h3>
+                <p>Issue and manage certificates with blockchain anchoring and QR code generation.</p>
+                <ul class="portal-features">
+                    <li><i class="fas fa-check"></i> Document Upload & Processing</li>
+                    <li><i class="fas fa-check"></i> Blockchain Anchoring</li>
+                    <li><i class="fas fa-check"></i> QR Code Generation</li>
+                    <li><i class="fas fa-check"></i> Transaction History</li>
+                    <li><i class="fas fa-check"></i> Private Key Management</li>
+                </ul>
+                <a href="admin-dashboard/" class="portal-btn">
+                    <i class="fas fa-sign-in-alt"></i> Access Dashboard
+                </a>
+            </div>
+
+            <!-- Company Verification Portal -->
+            <div class="portal-card" onclick="window.open('verification-portal/', '_blank')">
+                <div class="portal-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h3>Company Verification Portal</h3>
+                <p>Verify certificate authenticity using blockchain verification and AI-powered tampering detection.</p>
+                <ul class="portal-features">
+                    <li><i class="fas fa-check"></i> Document Upload Verification</li>
+                    <li><i class="fas fa-check"></i> QR Code Scanning</li>
+                    <li><i class="fas fa-check"></i> Blockchain Verification</li>
+                    <li><i class="fas fa-check"></i> AI Tampering Detection</li>
+                    <li><i class="fas fa-check"></i> Verification History</li>
+                </ul>
+                <a href="verification-portal/" class="portal-btn">
+                    <i class="fas fa-sign-in-alt"></i> Access Portal
+                </a>
+            </div>
+
+            <!-- Student Portal -->
+            <div class="portal-card" onclick="window.open('student-portal/', '_blank')">
+                <div class="portal-icon">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <h3>Student Portal</h3>
+                <p>Access and manage your certificates, verify authenticity, and share with employers.</p>
+                <ul class="portal-features">
+                    <li><i class="fas fa-check"></i> Certificate Management</li>
+                    <li><i class="fas fa-check"></i> QR Code Verification</li>
+                    <li><i class="fas fa-check"></i> Document Download</li>
+                    <li><i class="fas fa-check"></i> Sharing Capabilities</li>
+                    <li><i class="fas fa-check"></i> Profile Management</li>
+                </ul>
+                <a href="student-portal/" class="portal-btn">
+                    <i class="fas fa-sign-in-alt"></i> Access Portal
+                </a>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>&copy; 2024 Bharat Verify. Built with ❤️ for secure document verification.</p>
+            <p>
+                <a href="https://github.com/your-repo" target="_blank">GitHub</a> | 
+                <a href="https://docs.bharatverify.com" target="_blank">Documentation</a> | 
+                <a href="mailto:support@bharatverify.com">Support</a>
+            </p>
+        </footer>
+    </div>
+</body>
+</html>

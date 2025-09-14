@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bharat Verify - College Admin Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-graduation-cap"></i> Bharat Verify</h1>
+                <p>College Admin Dashboard</p>
+            </div>
+            <div class="header-actions">
+                <button id="logoutBtn" class="btn btn-secondary">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav">
+            <button class="nav-btn active" data-tab="issue">
+                <i class="fas fa-upload"></i> Issue Certificate
+            </button>
+            <button class="nav-btn" data-tab="history">
+                <i class="fas fa-history"></i> Transaction History
+            </button>
+            <button class="nav-btn" data-tab="settings">
+                <i class="fas fa-cog"></i> Settings
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Issue Certificate Tab -->
+            <div id="issue-tab" class="tab-content active">
+                <div class="card">
+                    <h2><i class="fas fa-certificate"></i> Issue New Certificate</h2>
+                    
+                    <form id="issueForm" class="form">
+                        <div class="form-group">
+                            <label for="collegeName">College Name *</label>
+                            <input type="text" id="collegeName" name="collegeName" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="studentName">Student Name *</label>
+                            <input type="text" id="studentName" name="studentName" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="courseName">Course Name *</label>
+                            <input type="text" id="courseName" name="courseName" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="documentFile">Certificate PDF *</label>
+                            <div class="file-upload">
+                                <input type="file" id="documentFile" name="documentFile" accept=".pdf" required>
+                                <label for="documentFile" class="file-upload-label">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <span>Choose PDF File</span>
+                                </label>
+                            </div>
+                            <div id="fileInfo" class="file-info"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="privateKey">Private Key *</label>
+                            <input type="password" id="privateKey" name="privateKey" placeholder="Enter your private key for signing" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> Issue Certificate
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Results Section -->
+                <div id="results" class="card hidden">
+                    <h3><i class="fas fa-check-circle"></i> Certificate Issued Successfully!</h3>
+                    <div id="resultsContent"></div>
+                </div>
+            </div>
+
+            <!-- Transaction History Tab -->
+            <div id="history-tab" class="tab-content">
+                <div class="card">
+                    <h2><i class="fas fa-history"></i> Transaction History</h2>
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="Search by document ID or student name...">
+                        <button id="searchBtn" class="btn btn-primary">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                    </div>
+                    <div id="historyTable" class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Document ID</th>
+                                    <th>Student Name</th>
+                                    <th>Course</th>
+                                    <th>Date Issued</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyTableBody">
+                                <!-- Dynamic content -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div id="settings-tab" class="tab-content">
+                <div class="card">
+                    <h2><i class="fas fa-cog"></i> Settings</h2>
+                    
+                    <div class="form-group">
+                        <label for="apiUrl">API Base URL</label>
+                        <input type="url" id="apiUrl" value="http://localhost:8000" placeholder="http://localhost:8000">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="chainAdapterUrl">Chain Adapter URL</label>
+                        <input type="url" id="chainAdapterUrl" value="http://localhost:8088" placeholder="http://localhost:8088">
+                    </div>
+
+                    <button id="saveSettings" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Save Settings
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay hidden">
+            <div class="loading-spinner">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Processing...</p>
+            </div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div id="toastContainer" class="toast-container"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

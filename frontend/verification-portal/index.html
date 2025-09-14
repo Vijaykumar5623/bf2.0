@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bharat Verify - Company Verification Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-shield-alt"></i> Bharat Verify</h1>
+                <p>Company Verification Portal</p>
+            </div>
+            <div class="header-actions">
+                <button id="logoutBtn" class="btn btn-secondary">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav">
+            <button class="nav-btn active" data-tab="verify">
+                <i class="fas fa-search"></i> Verify Certificate
+            </button>
+            <button class="nav-btn" data-tab="history">
+                <i class="fas fa-history"></i> Verification History
+            </button>
+            <button class="nav-btn" data-tab="settings">
+                <i class="fas fa-cog"></i> Settings
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Verify Certificate Tab -->
+            <div id="verify-tab" class="tab-content active">
+                <div class="card">
+                    <h2><i class="fas fa-certificate"></i> Verify Certificate</h2>
+                    <p class="description">Upload a certificate or scan QR code to verify its authenticity</p>
+                    
+                    <div class="verification-methods">
+                        <div class="method-tabs">
+                            <button class="method-btn active" data-method="upload">
+                                <i class="fas fa-upload"></i> Upload Certificate
+                            </button>
+                            <button class="method-btn" data-method="qr">
+                                <i class="fas fa-qrcode"></i> Scan QR Code
+                            </button>
+                            <button class="method-btn" data-method="manual">
+                                <i class="fas fa-keyboard"></i> Manual Entry
+                            </button>
+                        </div>
+
+                        <!-- Upload Method -->
+                        <div id="upload-method" class="method-content active">
+                            <form id="uploadForm" class="form">
+                                <div class="form-group">
+                                    <label for="certificateFile">Certificate File *</label>
+                                    <div class="file-upload">
+                                        <input type="file" id="certificateFile" name="certificateFile" accept=".pdf,.png,.jpg,.jpeg" required>
+                                        <label for="certificateFile" class="file-upload-label">
+                                            <i class="fas fa-cloud-upload-alt"></i>
+                                            <span>Choose Certificate File</span>
+                                        </label>
+                                    </div>
+                                    <div id="fileInfo" class="file-info"></div>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-search"></i> Verify Certificate
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- QR Code Method -->
+                        <div id="qr-method" class="method-content">
+                            <div class="qr-scanner">
+                                <div class="qr-placeholder">
+                                    <i class="fas fa-qrcode"></i>
+                                    <p>QR Code Scanner</p>
+                                    <p class="qr-note">Point your camera at the QR code on the certificate</p>
+                                </div>
+                                <button id="startQRScan" class="btn btn-primary">
+                                    <i class="fas fa-camera"></i> Start QR Scan
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Manual Entry Method -->
+                        <div id="manual-method" class="method-content">
+                            <form id="manualForm" class="form">
+                                <div class="form-group">
+                                    <label for="documentId">Document ID *</label>
+                                    <input type="text" id="documentId" name="documentId" placeholder="Enter Document ID" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="sha256Hash">SHA256 Hash *</label>
+                                    <input type="text" id="sha256Hash" name="sha256Hash" placeholder="Enter SHA256 Hash" required>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-search"></i> Verify Certificate
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Verification Results -->
+                <div id="verificationResults" class="card hidden">
+                    <h3><i class="fas fa-clipboard-check"></i> Verification Results</h3>
+                    <div id="verificationContent"></div>
+                </div>
+            </div>
+
+            <!-- Verification History Tab -->
+            <div id="history-tab" class="tab-content">
+                <div class="card">
+                    <h2><i class="fas fa-history"></i> Verification History</h2>
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="Search by document ID...">
+                        <button id="searchBtn" class="btn btn-primary">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                    </div>
+                    <div id="historyTable" class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Document ID</th>
+                                    <th>Verification Date</th>
+                                    <th>Status</th>
+                                    <th>Method</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyTableBody">
+                                <!-- Dynamic content -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div id="settings-tab" class="tab-content">
+                <div class="card">
+                    <h2><i class="fas fa-cog"></i> Settings</h2>
+                    
+                    <div class="form-group">
+                        <label for="apiUrl">API Base URL</label>
+                        <input type="url" id="apiUrl" value="http://localhost:8000" placeholder="http://localhost:8000">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="chainAdapterUrl">Chain Adapter URL</label>
+                        <input type="url" id="chainAdapterUrl" value="http://localhost:8088" placeholder="http://localhost:8088">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mlApiUrl">ML Verification API URL</label>
+                        <input type="url" id="mlApiUrl" value="http://localhost:8501" placeholder="http://localhost:8501">
+                    </div>
+
+                    <button id="saveSettings" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Save Settings
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay hidden">
+            <div class="loading-spinner">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Verifying certificate...</p>
+            </div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div id="toastContainer" class="toast-container"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

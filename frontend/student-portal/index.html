@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bharat Verify - Student Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-user-graduate"></i> Bharat Verify</h1>
+                <p>Student Portal</p>
+            </div>
+            <div class="header-actions">
+                <button id="logoutBtn" class="btn btn-secondary">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav">
+            <button class="nav-btn active" data-tab="certificates">
+                <i class="fas fa-certificate"></i> My Certificates
+            </button>
+            <button class="nav-btn" data-tab="verify">
+                <i class="fas fa-search"></i> Verify Certificate
+            </button>
+            <button class="nav-btn" data-tab="profile">
+                <i class="fas fa-user"></i> Profile
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- My Certificates Tab -->
+            <div id="certificates-tab" class="tab-content active">
+                <div class="card">
+                    <h2><i class="fas fa-certificate"></i> My Certificates</h2>
+                    <p class="description">View and manage your issued certificates</p>
+                    
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="Search certificates...">
+                        <button id="searchBtn" class="btn btn-primary">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                    </div>
+
+                    <div id="certificatesGrid" class="certificates-grid">
+                        <!-- Dynamic content -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Verify Certificate Tab -->
+            <div id="verify-tab" class="tab-content">
+                <div class="card">
+                    <h2><i class="fas fa-search"></i> Verify Certificate</h2>
+                    <p class="description">Verify the authenticity of any certificate</p>
+                    
+                    <div class="verification-methods">
+                        <div class="method-tabs">
+                            <button class="method-btn active" data-method="qr">
+                                <i class="fas fa-qrcode"></i> Scan QR Code
+                            </button>
+                            <button class="method-btn" data-method="manual">
+                                <i class="fas fa-keyboard"></i> Manual Entry
+                            </button>
+                        </div>
+
+                        <!-- QR Code Method -->
+                        <div id="qr-method" class="method-content active">
+                            <div class="qr-scanner">
+                                <div class="qr-placeholder">
+                                    <i class="fas fa-qrcode"></i>
+                                    <p>QR Code Scanner</p>
+                                    <p class="qr-note">Point your camera at the QR code on the certificate</p>
+                                </div>
+                                <button id="startQRScan" class="btn btn-primary">
+                                    <i class="fas fa-camera"></i> Start QR Scan
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Manual Entry Method -->
+                        <div id="manual-method" class="method-content">
+                            <form id="verifyForm" class="form">
+                                <div class="form-group">
+                                    <label for="documentId">Document ID *</label>
+                                    <input type="text" id="documentId" name="documentId" placeholder="Enter Document ID" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="sha256Hash">SHA256 Hash (Optional)</label>
+                                    <input type="text" id="sha256Hash" name="sha256Hash" placeholder="Enter SHA256 Hash">
+                                </div>
+
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-search"></i> Verify Certificate
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Verification Results -->
+                <div id="verificationResults" class="card hidden">
+                    <h3><i class="fas fa-clipboard-check"></i> Verification Results</h3>
+                    <div id="verificationContent"></div>
+                </div>
+            </div>
+
+            <!-- Profile Tab -->
+            <div id="profile-tab" class="tab-content">
+                <div class="card">
+                    <h2><i class="fas fa-user"></i> Student Profile</h2>
+                    
+                    <form id="profileForm" class="form">
+                        <div class="form-group">
+                            <label for="studentName">Full Name *</label>
+                            <input type="text" id="studentName" name="studentName" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="studentId">Student ID *</label>
+                            <input type="text" id="studentId" name="studentId" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="college">College/University</label>
+                            <input type="text" id="college" name="college">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Update Profile
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </main>
+
+        <!-- Certificate Modal -->
+        <div id="certificateModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modalTitle">Certificate Details</h3>
+                    <button id="closeModal" class="close-btn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body" id="modalBody">
+                    <!-- Dynamic content -->
+                </div>
+                <div class="modal-footer">
+                    <button id="downloadCertificate" class="btn btn-primary">
+                        <i class="fas fa-download"></i> Download
+                    </button>
+                    <button id="shareCertificate" class="btn btn-secondary">
+                        <i class="fas fa-share"></i> Share
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay hidden">
+            <div class="loading-spinner">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Loading...</p>
+            </div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div id="toastContainer" class="toast-container"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
